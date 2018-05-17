@@ -65,7 +65,7 @@ have: Y \subset X :\ x.
 -apply /subsetP.
  move=> y y_in_Y.
  apply /setD1P.
- apply conj.
+ apply: conj.
  +apply /negP.
   move /eqtype.eqP.
   move=> y_eq_x.
@@ -212,7 +212,7 @@ elim: xs.
    move /setDP.
    case => _.
    apply /idP.
-   by apply set11.
+   by apply: set11.
   *rewrite a_eq_x.
    move=> not_pXx.
    apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ x) *)
@@ -222,7 +222,7 @@ elim: xs.
     by apply: shrink_iter_subset.
    move=> lem.
    apply: (p_monotone lem).
-   by apply H.
+   by apply: H.
  +move=> a_in_xs.
   case: (@idP (p (X :\ x))).
   *move=> pXx.
@@ -238,7 +238,7 @@ elim: xs.
    move /negP.
    apply /negP.
    rewrite -lem.
-   by apply H.
+   by apply: H.
   *move /negP /negbTE => not_pXx.
    apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
    have: shrink_iter X (x :: xs) = shrink_iter X xs.
@@ -246,13 +246,13 @@ elim: xs.
    move => lem.
    have: a \in shrink_iter X xs.
    *rewrite -lem.
-    by apply a_in_shrink_X_xxs.
+    by apply: a_in_shrink_X_xxs.
    move=> a_in_shrink_X_xs.
    move: (IH a_in_xs X pX a_in_shrink_X_xs).
    move /negP.
    apply /negP.
    rewrite -lem.
-   by apply H.
+   by apply: H.
 Qed.
 
 Lemma shrink_irreducible : forall X, p X -> Irreducible (shrink X).
@@ -269,9 +269,9 @@ apply: conj.
   move: (shrink_subset X).
   move /subsetP.
   apply.
-  by apply a_in_shrink_X.
+  by apply: a_in_shrink_X.
  +by [].
- +by apply a_in_shrink_X.
+ +by apply: a_in_shrink_X.
 Qed.
 
 Lemma shrink_minimal : forall X, p X -> Minimal (shrink X).
@@ -307,8 +307,8 @@ Existential 1 := (hit A).
  rewrite /hit.
  have: A :&: x \subset B :&: x.
  +by apply: setSI A_sub_B.
- by apply subset_neq0.
--by apply H.
+ by apply: subset_neq0.
+-by apply: H.
 Qed.
 
 Lemma is_hitting_set_weaken (F G : {set {set U}}) (F_sub_G : F \subset G) (A : {set U})
@@ -354,7 +354,7 @@ Lemma mhs_pack F A : is_minimal_hitting_set F A -> A \in minimal_hitting_sets F.
 Proof.
 move=> A_minhit_F.
 rewrite in_set.
-apply Minimal_to_Irreducible.
+apply: Minimal_to_Irreducible.
 apply: A_minhit_F.
 Qed.
 
@@ -377,10 +377,10 @@ apply /idP /idP.
  move /mhs_unpack.
  move=> B_minhit_FG.
  have: ~~(B \subset B).
- +apply L.
+ +apply: L.
   *rewrite mem_enum.
    apply: mhs_pack.
-   by apply B_minhit_FG.
+   by apply: B_minhit_FG.
   *move /negP.
    apply /negP.
    by [].
@@ -444,7 +444,7 @@ apply /idP /idP.
  rewrite in_set.
  apply /andP.
  apply: conj.
- +by apply B_in_mhsF.
+ +by apply: B_in_mhsF.
  +by rewrite (lemma G B_in_mhsF).
 Qed.
 
