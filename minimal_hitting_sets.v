@@ -148,11 +148,9 @@ elim: xs.
 -by [].
 -move=> a xs IH X.
  rewrite /=.
- case: (@idP (p (X :\ a))).
- +move=> _.
-  by apply: subset_trans (IH (X :\ a)) (subsetDl X [set a]).
- +move=> _.
-  by apply: IH.
+ case: (p (X :\ a)).
+ +by apply: subset_trans (IH (X :\ a)) (subsetDl X [set a]).
+ +by apply: IH.
 Qed.
 
 Lemma shrink_subset : forall X, shrink X \subset X.
@@ -186,73 +184,72 @@ Lemma shrink_iter_irreducible
       ~~ p (shrink_iter X xs :\ a).
 Proof.
 move=> a xs.
-elim: xs.
--by [].
--move=> x xs IH a_in_xxs X pX a_in_shrink_X_xxs.
- move: a_in_xxs.
- rewrite in_cons.
- move /orP; case.
- +move /eqtype.eqP => a_eq_x.
-  case: (@idP (p (X :\ a))).
-  *rewrite a_eq_x.
-   move=> pXx.
-   apply /negP => _.
-   move: a_in_shrink_X_xxs.
-   rewrite a_eq_x.
-   have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-   *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
-   move=> lem1.
-   rewrite lem1.
-   move=> H. (* H : x \in shrink_iter (X :\ x) xs *)
-   have: x \in (X :\ x).
-   *move: (shrink_iter_subset xs (X :\ x)).
-    move /subsetP.
-    apply.
-    by apply: H.
-   move /setDP.
-   case => _.
-   apply /idP.
-   by apply: set11.
-  *rewrite a_eq_x.
-   move=> not_pXx.
-   apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ x) *)
-   apply: not_pXx.
-   have: shrink_iter X (x :: xs) :\ x \subset (X :\ x).
-   *apply: setSD.
-    by apply: shrink_iter_subset.
-   move=> lem.
-   apply: (p_monotone lem).
+elim: xs; first by [].
+move=> x xs IH a_in_xxs X pX a_in_shrink_X_xxs.
+move: a_in_xxs.
+rewrite in_cons.
+move /orP; case.
+-move /eqtype.eqP => a_eq_x.
+ case: (@idP (p (X :\ a))).
+ +rewrite a_eq_x.
+  move=> pXx.
+  apply /negP => _.
+  move: a_in_shrink_X_xxs.
+  rewrite a_eq_x.
+  have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
+  *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
+  move=> lem1.
+  rewrite lem1.
+  move=> H. (* H : x \in shrink_iter (X :\ x) xs *)
+  have: x \in (X :\ x).
+  *move: (shrink_iter_subset xs (X :\ x)).
+   move /subsetP.
+   apply.
    by apply: H.
- +move=> a_in_xs.
-  case: (@idP (p (X :\ x))).
-  *move=> pXx.
-   apply /negP.
-   move=> H. (* p (shrink_iter X (x :: xs) :\ a) *)
-   have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-   *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
-   move=> lem.
-   have: a \in shrink_iter (X :\ x) xs.
-   *move: a_in_shrink_X_xxs; by rewrite lem.
-   move=> a_in_shrink_Xx_xs.
-   move: (IH a_in_xs (X :\ x) pXx a_in_shrink_Xx_xs).
-   move /negP.
-   apply /negP.
-   rewrite -lem.
-   by apply: H.
-  *move /negP /negbTE => not_pXx.
-   apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
-   have: shrink_iter X (x :: xs) = shrink_iter X xs.
-   *by rewrite /shrink_iter (not_pXx : p (X :\ x) = false).
-   move => lem.
-   have: a \in shrink_iter X xs.
-   *rewrite -lem.
-    by apply: a_in_shrink_X_xxs.
-   move=> a_in_shrink_X_xs.
-   move: (IH a_in_xs X pX a_in_shrink_X_xs).
-   move /negP.
-   apply /negP.
-   rewrite -lem.
-   by apply: H.
+  move /setDP.
+  case => _.
+  apply /idP.
+  by apply: set11.
+ +rewrite a_eq_x.
+  move=> not_pXx.
+  apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ x) *)
+  apply: not_pXx.
+  have: shrink_iter X (x :: xs) :\ x \subset (X :\ x).
+  *apply: setSD.
+   by apply: shrink_iter_subset.
+  move=> lem.
+  apply: (p_monotone lem).
+  by apply: H.
+-move=> a_in_xs.
+ case: (@idP (p (X :\ x))).
+ +move=> pXx.
+  apply /negP.
+  move=> H. (* p (shrink_iter X (x :: xs) :\ a) *)
+  have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
+  *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
+  move=> lem.
+  have: a \in shrink_iter (X :\ x) xs.
+  *move: a_in_shrink_X_xxs; by rewrite lem.
+  move=> a_in_shrink_Xx_xs.
+  move: (IH a_in_xs (X :\ x) pXx a_in_shrink_Xx_xs).
+  move /negP.
+  apply /negP.
+  rewrite -lem.
+  by apply: H.
+ +move /negP /negbTE => not_pXx.
+  apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
+  have: shrink_iter X (x :: xs) = shrink_iter X xs.
+  *by rewrite /shrink_iter (not_pXx : p (X :\ x) = false).
+  move => lem.
+  have: a \in shrink_iter X xs.
+  *rewrite -lem.
+   by apply: a_in_shrink_X_xxs.
+  move=> a_in_shrink_X_xs.
+  move: (IH a_in_xs X pX a_in_shrink_X_xs).
+  move /negP.
+  apply /negP.
+  rewrite -lem.
+  by apply: H.
 Qed.
 
 Lemma shrink_irreducible : forall X, p X -> Irreducible (shrink X).
