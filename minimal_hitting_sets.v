@@ -166,13 +166,13 @@ Proof.
 move=> xs.
 elim: xs.
 +by [].
-+move=> a xs IH X ps.
++move=> a xs IH X pX.
  rewrite /=.
  case: (@idP (p (X :\ a))).
- +move=> psa.
-  by apply: IH psa.
- +move=> npsa.
-  by apply: IH ps.
+ +move=> pXa.
+  by apply: IH pXa.
+ +move=> not_pXa.
+  by apply: IH pX.
 Qed.
 
 Lemma shrink_p : forall X, p X -> p (shrink X).
@@ -195,12 +195,12 @@ elim: xs.
  +move /eqtype.eqP => a_eq_x.
   case: (@idP (p (X :\ a))).
   +rewrite a_eq_x.
-   move=> psx.
+   move=> pXx.
    apply /negP => _.
    move: a_in_shrink_X_xxs.
    rewrite a_eq_x.
    have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-   +by rewrite /shrink_iter (idP psx : p (X :\ x) = true).
+   +by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
    move=> lem1.
    rewrite lem1.
    move=> H. (* H : x \in shrink_iter (X :\ x) xs *)
@@ -214,9 +214,9 @@ elim: xs.
    apply /idP.
    by apply set11.
   +rewrite a_eq_x.
-   move=> not_psx.
+   move=> not_pXx.
    apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ x) *)
-   apply: not_psx.
+   apply: not_pXx.
    have: shrink_iter X (x :: xs) :\ x \subset (X :\ x).
    +apply: setSD.
     by apply: shrink_iter_subset.
@@ -225,24 +225,24 @@ elim: xs.
    by apply H.
  +move=> a_in_xs.
   case: (@idP (p (X :\ x))).
-  +move=> psx.
+  +move=> pXx.
    apply /negP.
    move=> H. (* p (shrink_iter X (x :: xs) :\ a) *)
    have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-   +by rewrite /shrink_iter (idP psx : p (X :\ x) = true).
+   +by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
    move=> lem.
    have: a \in shrink_iter (X :\ x) xs.
    +move: a_in_shrink_X_xxs; by rewrite lem.
    move=> a_in_shrink_Xx_xs.
-   move: (IH a_in_xs (X :\ x) psx a_in_shrink_Xx_xs).
+   move: (IH a_in_xs (X :\ x) pXx a_in_shrink_Xx_xs).
    move /negP.
    apply /negP.
    rewrite -lem.
    by apply H.
-  +move /negP /negbTE => not_psx.
+  +move /negP /negbTE => not_pXx.
    apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
    have: shrink_iter X (x :: xs) = shrink_iter X xs.
-   +by rewrite /shrink_iter (not_psx : p (X :\ x) = false).
+   +by rewrite /shrink_iter (not_pXx : p (X :\ x) = false).
    move => lem.
    have: a \in shrink_iter X xs.
    +rewrite -lem.
