@@ -50,11 +50,11 @@ move=> Y_proper_X.
 
 (* 上で失われてしまった Y_sub_X  を復活させてるけど、最初から消さない方法がありそう *)
 have: Y \subset X.
-+by apply: proper_sub.
+-by apply: proper_sub.
 move=> Y_sub_X.
 
 have: exists2 x, x \in X & x \notin Y.
-+move: Y_proper_X.
+-move: Y_proper_X.
  move/ properP.
  elim.
  move=> _.
@@ -62,7 +62,7 @@ have: exists2 x, x \in X & x \notin Y.
 elim => x x_in_X x_notin_Y.
 
 have: Y \subset X :\ x.
-+apply /subsetP.
+-apply /subsetP.
  move=> y y_in_Y.
  apply /setD1P.
  apply conj.
@@ -81,7 +81,7 @@ have: Y \subset X :\ x.
 move=> Y_sub_Xx.
 
 have: p (X :\ x).
-+apply: (p_monotone Y_sub_Xx) pY.
+-apply: (p_monotone Y_sub_Xx) pY.
 move=> pXx.
 
 have: ~ p (X :\ x).
@@ -109,18 +109,18 @@ move=> x_in_X.
 apply /negP => pXx.
 
 have: (X :\ x) \subset X.
-+apply /subsetP.
+-apply /subsetP.
  move=> x0.
  move /setD1P.
  by elim.
 move=> Xx_sub_X.
 
 have: X :\ x = X.
-+by apply: (minX (X :\ x) pXx Xx_sub_X).
+-by apply: (minX (X :\ x) pXx Xx_sub_X).
 move=> Xx_eq_X.
 
 have: X :\ x :!=: X.
-+apply: proper_neq.
+-apply: proper_neq.
  by apply: properD1.
 
 apply /idP.
@@ -145,8 +145,8 @@ Lemma shrink_iter_subset : forall xs X, shrink_iter X xs \subset X.
 Proof.
 move=> xs.
 elim: xs.
-+by [].
-+move=> a xs IH X.
+-by [].
+-move=> a xs IH X.
  rewrite /=.
  case: (@idP (p (X :\ a))).
  +move=> _.
@@ -165,8 +165,8 @@ Lemma shrink_iter_p : forall xs X, p X -> p (shrink_iter X xs).
 Proof.
 move=> xs.
 elim: xs.
-+by [].
-+move=> a xs IH X pX.
+-by [].
+-move=> a xs IH X pX.
  rewrite /=.
  case: (@idP (p (X :\ a))).
  +move=> pXa.
@@ -187,25 +187,25 @@ Lemma shrink_iter_irreducible
 Proof.
 move=> a xs.
 elim: xs.
-+by [].
-+move=> x xs IH a_in_xxs X pX a_in_shrink_X_xxs.
+-by [].
+-move=> x xs IH a_in_xxs X pX a_in_shrink_X_xxs.
  move: a_in_xxs.
  rewrite in_cons.
  move /orP; case.
  +move /eqtype.eqP => a_eq_x.
   case: (@idP (p (X :\ a))).
-  +rewrite a_eq_x.
+  *rewrite a_eq_x.
    move=> pXx.
    apply /negP => _.
    move: a_in_shrink_X_xxs.
    rewrite a_eq_x.
    have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-   +by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
+   *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
    move=> lem1.
    rewrite lem1.
    move=> H. (* H : x \in shrink_iter (X :\ x) xs *)
    have: x \in (X :\ x).
-   +move: (shrink_iter_subset xs (X :\ x)).
+   *move: (shrink_iter_subset xs (X :\ x)).
     move /subsetP.
     apply.
     by apply: H.
@@ -213,39 +213,39 @@ elim: xs.
    case => _.
    apply /idP.
    by apply set11.
-  +rewrite a_eq_x.
+  *rewrite a_eq_x.
    move=> not_pXx.
    apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ x) *)
    apply: not_pXx.
    have: shrink_iter X (x :: xs) :\ x \subset (X :\ x).
-   +apply: setSD.
+   *apply: setSD.
     by apply: shrink_iter_subset.
    move=> lem.
    apply: (p_monotone lem).
    by apply H.
  +move=> a_in_xs.
   case: (@idP (p (X :\ x))).
-  +move=> pXx.
+  *move=> pXx.
    apply /negP.
    move=> H. (* p (shrink_iter X (x :: xs) :\ a) *)
    have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-   +by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
+   *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
    move=> lem.
    have: a \in shrink_iter (X :\ x) xs.
-   +move: a_in_shrink_X_xxs; by rewrite lem.
+   *move: a_in_shrink_X_xxs; by rewrite lem.
    move=> a_in_shrink_Xx_xs.
    move: (IH a_in_xs (X :\ x) pXx a_in_shrink_Xx_xs).
    move /negP.
    apply /negP.
    rewrite -lem.
    by apply H.
-  +move /negP /negbTE => not_pXx.
+  *move /negP /negbTE => not_pXx.
    apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
    have: shrink_iter X (x :: xs) = shrink_iter X xs.
-   +by rewrite /shrink_iter (not_pXx : p (X :\ x) = false).
+   *by rewrite /shrink_iter (not_pXx : p (X :\ x) = false).
    move => lem.
    have: a \in shrink_iter X xs.
-   +rewrite -lem.
+   *rewrite -lem.
     by apply a_in_shrink_X_xxs.
    move=> a_in_shrink_X_xs.
    move: (IH a_in_xs X pX a_in_shrink_X_xs).
@@ -260,8 +260,8 @@ Proof.
 move=> X pX.
 apply /andP.
 apply: conj.
-+by apply: shrink_p.
-+apply /allP.
+-by apply: shrink_p.
+-apply /allP.
  move=> a.
  rewrite mem_enum => a_in_shrink_X.
  apply: shrink_iter_irreducible.
@@ -302,13 +302,13 @@ move=> H.
 rewrite /is_hitting_set.
 apply: sub_all.
 Existential 1 := (hit A).
-+rewrite /subpred.
+-rewrite /subpred.
  move=> x.
  rewrite /hit.
  have: A :&: x \subset B :&: x.
  +by apply: setSI A_sub_B.
  by apply subset_neq0.
-+by apply H.
+-by apply H.
 Qed.
 
 Lemma is_hitting_set_weaken (F G : {set {set U}}) (F_sub_G : F \subset G) (A : {set U})
@@ -345,8 +345,8 @@ Lemma mhs_unpack F A : A \in minimal_hitting_sets F -> is_minimal_hitting_set F 
 Proof.
 move=> A_in_mhsF.
 apply: Irreducible_to_Minimal.
-+by apply: is_hitting_set_monotone.
-+rewrite -in_set.
+-by apply: is_hitting_set_monotone.
+-rewrite -in_set.
  by apply: A_in_mhsF.
 Qed.
 
@@ -371,20 +371,20 @@ Lemma lemma (F G : {set {set U}}) (B : {set U}) (B_in_mhsF : B \in minimal_hitti
   = (B \notin minimal_hitting_sets (F :|: G)).
 Proof.
 apply /idP /idP.
-+move /allP.
+-move /allP.
  move=> L.
  apply /negP.
  move /mhs_unpack.
  move=> B_minhit_FG.
  have: ~~(B \subset B).
  +apply L.
-  +rewrite mem_enum.
+  *rewrite mem_enum.
    apply: mhs_pack.
    by apply B_minhit_FG.
-  +move /negP.
+  *move /negP.
    apply /negP.
    by [].
-+move /negP.
+-move /negP.
  move=> not_B_minhit_FG.
  apply /allP.
  move=> A.
@@ -397,13 +397,13 @@ apply /idP /idP.
  apply: mhs_pack.
  have: is_minimal_hitting_set F (shrink (is_hitting_set F) A).
  +apply: shrink_minimal.
-  +by apply: is_hitting_set_monotone.
-  +move: (proj1 A_minhit_FG) => A_hit_FG.
+  *by apply: is_hitting_set_monotone.
+  *move: (proj1 A_minhit_FG) => A_hit_FG.
    apply: (@is_hitting_set_weaken F (F :|: G)).
-   +apply /subsetP => x x_in_A.
+   *apply /subsetP => x x_in_A.
     apply /setUP.
     by apply: or_introl.
-   +by apply: A_hit_FG.
+   *by apply: A_hit_FG.
  move=> s_minhit_F.
  have: shrink (is_hitting_set F) A \subset A.
  +by apply: shrink_subset.
@@ -429,7 +429,7 @@ Proof.
 apply /setP.
 move=> B.
 apply /idP /idP.
-+rewrite in_set.
+-rewrite in_set.
  move /andP.
  elim.
  move=> B_in_mhsF.
@@ -438,7 +438,7 @@ apply /idP /idP.
  apply: conj.
  +by apply: B_in_mhsF.
  +by rewrite -(lemma G B_in_mhsF).
-+move /setDP.
+-move /setDP.
  elim.
  move=> B_in_mhsF B_notin_mhsFG.
  rewrite in_set.
