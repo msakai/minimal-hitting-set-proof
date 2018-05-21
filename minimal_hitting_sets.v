@@ -197,9 +197,9 @@ move /orP; case.
   move: a_in_shrink_X_xxs.
   rewrite a_eq_x.
   have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-  *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
-  move=> lem1.
-  rewrite lem1.
+  *by rewrite /shrink_iter (pXx : p (X :\ x) = true).
+  move=> lem.
+  rewrite lem.
   move=> H. (* H : x \in shrink_iter (X :\ x) xs *)
   have: x \in (X :\ x).
   *move: (shrink_iter_subset xs (X :\ x)).
@@ -226,7 +226,7 @@ move /orP; case.
   apply /negP.
   move=> H. (* p (shrink_iter X (x :: xs) :\ a) *)
   have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
-  *by rewrite /shrink_iter (idP pXx : p (X :\ x) = true).
+  *by rewrite /shrink_iter pXx.
   move=> lem.
   have: a \in shrink_iter (X :\ x) xs.
   *move: a_in_shrink_X_xxs; by rewrite lem.
@@ -239,7 +239,7 @@ move /orP; case.
  +move /negP /negbTE => not_pXx.
   apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
   have: shrink_iter X (x :: xs) = shrink_iter X xs.
-  *by rewrite /shrink_iter (not_pXx : p (X :\ x) = false).
+  *by rewrite /shrink_iter not_pXx.
   move => lem.
   have: a \in shrink_iter X xs.
   *rewrite -lem.
