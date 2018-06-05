@@ -36,8 +36,7 @@ Definition Irreducible (X : {set U}) :=
 
 
 Lemma Irreducible_to_Minimal (X : {set U}) : Irreducible X -> Minimal X.
-move /andP.
-elim=> pX irrX.
+case /andP => pX irrX.
 apply: conj => //.
 move=> Y pY Y_sub_X.
 apply /eqtype.eqP.
@@ -45,16 +44,16 @@ apply /eqtype.eqP.
 move: (Y_sub_X).
 rewrite subEproper.
 move /orP.
-elim => //.
+case => //.
 move=> Y_proper_X.
 
 have: exists2 x, x \in X & x \notin Y.
 -move: Y_proper_X.
  move/ properP.
- elim.
+ case.
  move=> _.
  by [].
-elim => x x_in_X x_notin_Y.
+case => x x_in_X x_notin_Y.
 
 have: Y \subset X :\ x.
 -apply /subsetP.
@@ -94,7 +93,7 @@ Qed.
 
 Lemma Minimal_to_Irreducible (X : {set U}) : Minimal X -> Irreducible X.
 Proof.
-elim => pX minX.
+case => pX minX.
 apply /andP.
 apply: conj => //.
 apply /allP.
@@ -107,7 +106,7 @@ have: (X :\ x) \subset X.
 -apply /subsetP.
  move=> x0.
  move /setD1P.
- by elim.
+ by case.
 move=> Xx_sub_X.
 
 have: X :\ x = X.
@@ -401,7 +400,7 @@ apply /idP /idP.
  have: is_hitting_set F A.
  +apply: (is_hitting_set_monotone s_sub_A).
   move: s_minhit_F.
-  by elim.
+  by case.
  move=> A_hit_F.
  have: A = B.
  +by apply: proj2 (mhs_unpack B_in_mhsF) A A_hit_F A_sub_B.
@@ -420,16 +419,13 @@ apply /setP.
 move=> B.
 apply /idP /idP.
 -rewrite in_set.
- move /andP.
- elim.
- move=> B_in_mhsF.
- move=> H.
+ case /andP => B_in_mhsF H.
  apply /setDP.
  apply: conj.
  +by apply: B_in_mhsF.
  +by rewrite -(lemma G B_in_mhsF).
 -move /setDP.
- elim.
+ case.
  move=> B_in_mhsF B_notin_mhsFG.
  rewrite in_set.
  apply /andP.
