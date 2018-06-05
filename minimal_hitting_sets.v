@@ -34,6 +34,7 @@ Definition Minimal (X : {set U}) :=
 Definition Irreducible (X : {set U}) :=
   p X && all (fun x => ~~ p (X :\ x)) (enum X).
 
+
 Lemma Irreducible_to_Minimal (X : {set U}) : Irreducible X -> Minimal X.
 case/andP => pX irrX.
 apply: conj => // Y pY.
@@ -41,16 +42,10 @@ apply: conj => // Y pY.
 rewrite subEproper.
 case/eqtype.predU1P => // /properP [Y_sub_X [x x_in_X x_notin_Y]].
 
-suff Y_sub_Xx : Y \subset X :\ x.
-  case/negP: (p_monotone Y_sub_Xx pY).
-  apply/negP/(allP irrX).
-  by rewrite mem_enum.
-
-apply/subsetP => y y_in_Y.
-apply/setD1P.
-apply: conj.
-by apply/contra: x_notin_Y => /eqtype.eqP <-.
-by apply: (subsetP Y_sub_X) y_in_Y.
+move: x_in_X.
+rewrite -mem_enum.
+case/(allP irrX)/negP.
+by apply/(p_monotone _ pY)/subsetD1P.
 Qed.
 
 
