@@ -51,31 +51,13 @@ Qed.
 
 Lemma Minimal_to_Irreducible (X : {set U}) : Minimal X -> Irreducible X.
 Proof.
-case => pX minX.
-apply /andP.
+case=> pX minX.
+apply/andP.
 apply: conj => //.
-apply /allP.
-move=> x.
+apply/allP => x.
 rewrite mem_enum.
-move=> x_in_X.
-apply /negP => pXx.
-
-have Xx_sub_X : (X :\ x) \subset X.
--apply /subsetP.
- move=> x0.
- move /setD1P.
- by case.
-
-have Xx_eq_X : X :\ x = X.
--by apply: (minX (X :\ x) pXx Xx_sub_X).
-
-have: X :\ x :!=: X.
--apply: proper_neq.
- by apply: properD1.
-
-apply /idP.
-apply /eqtype.eqP.
-by apply: Xx_eq_X.
+apply: contraL => /minX /(_ (subD1set _ _)) <-.
+by rewrite in_setD1 eqtype.eqxx.
 Qed.
 
 
