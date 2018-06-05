@@ -34,56 +34,23 @@ Definition Minimal (X : {set U}) :=
 Definition Irreducible (X : {set U}) :=
   p X && all (fun x => ~~ p (X :\ x)) (enum X).
 
-
 Lemma Irreducible_to_Minimal (X : {set U}) : Irreducible X -> Minimal X.
-case /andP => pX irrX.
-apply: conj => //.
-move=> Y pY Y_sub_X.
-apply /eqtype.eqP.
+case/andP => pX irrX.
+apply: conj => // Y pY.
 
-move: (Y_sub_X).
 rewrite subEproper.
-move /orP.
-case => //.
-move=> Y_proper_X.
+case/eqtype.predU1P => // /properP [Y_sub_X [x x_in_X x_notin_Y]].
 
-have [x x_in_X x_notin_Y] : exists2 x, x \in X & x \notin Y.
--move: Y_proper_X.
- move/ properP.
- case.
- move=> _.
- by [].
+suff Y_sub_Xx : Y \subset X :\ x.
+  case/negP: (p_monotone Y_sub_Xx pY).
+  apply/negP/(allP irrX).
+  by rewrite mem_enum.
 
-have Y_sub_Xx : Y \subset X :\ x.
--apply /subsetP.
- move=> y y_in_Y.
- apply /setD1P.
- apply: conj.
- +apply /negP.
-  move /eqtype.eqP.
-  move=> y_eq_x.
-  move: x_notin_Y.
-  move /negP.
-  apply /negP.
-  rewrite -y_eq_x.
-  by apply: y_in_Y.
- +move: Y_sub_X.
-  move /subsetP.
-  apply.
-  by apply: y_in_Y.
-
-have pXx : p (X :\ x).
--by apply: (p_monotone Y_sub_Xx) pY.
-
-have not_pXx : ~ p (X :\ x).
--apply /negP.
- move: irrX.
- move/ allP.
- apply.
- rewrite mem_enum.
- by apply: x_in_X.
-
-by [].
+apply/subsetP => y y_in_Y.
+apply/setD1P.
+apply: conj.
+by apply/contra: x_notin_Y => /eqtype.eqP <-.
+by apply: (subsetP Y_sub_X) y_in_Y.
 Qed.
 
 
