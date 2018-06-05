@@ -38,14 +38,14 @@ Definition Irreducible (X : {set U}) :=
 Lemma Irreducible_to_Minimal (X : {set U}) : Irreducible X -> Minimal X.
 move /andP.
 elim=> pX irrX.
-apply: conj; first by [].
+apply: conj => //.
 move=> Y pY Y_sub_X.
 apply /eqtype.eqP.
 
 move: (Y_sub_X).
 rewrite subEproper.
 move /orP.
-elim; first by [].
+elim => //.
 move=> Y_proper_X.
 
 have: exists2 x, x \in X & x \notin Y.
@@ -96,7 +96,7 @@ Lemma Minimal_to_Irreducible (X : {set U}) : Minimal X -> Irreducible X.
 Proof.
 elim => pX minX.
 apply /andP.
-apply: conj; first by [].
+apply: conj => //.
 apply /allP.
 move=> x.
 rewrite mem_enum.
@@ -139,13 +139,12 @@ Definition shrink X := shrink_iter X (enum X).
 Lemma shrink_iter_subset : forall xs X, shrink_iter X xs \subset X.
 Proof.
 move=> xs.
-elim: xs.
--by [].
--move=> a xs IH X.
- rewrite /=.
- case: (p (X :\ a)).
- +by apply: subset_trans (IH (X :\ a)) (subsetDl X [set a]).
- +by apply: IH.
+elim: xs => //.
+move=> a xs IH X.
+rewrite /=.
+case: (p (X :\ a)).
++by apply: subset_trans (IH (X :\ a)) (subsetDl X [set a]).
++by apply: IH.
 Qed.
 
 Lemma shrink_subset : forall X, shrink X \subset X.
@@ -157,15 +156,14 @@ Qed.
 Lemma shrink_iter_p : forall xs X, p X -> p (shrink_iter X xs).
 Proof.
 move=> xs.
-elim: xs.
--by [].
--move=> a xs IH X pX.
- rewrite /=.
- case: (@idP (p (X :\ a))).
- +move=> pXa.
-  by apply: IH pXa.
- +move=> not_pXa.
-  by apply: IH pX.
+elim: xs => //.
+move=> a xs IH X pX.
+rewrite /=.
+case: (@idP (p (X :\ a))).
++move=> pXa.
+ by apply: IH pXa.
++move=> not_pXa.
+ by apply: IH pX.
 Qed.
 
 Lemma shrink_p : forall X, p X -> p (shrink X).
@@ -179,7 +177,7 @@ Lemma shrink_iter_irreducible
       ~~ p (shrink_iter X xs :\ a).
 Proof.
 move=> a xs.
-elim: xs; first by [].
+elim: xs => //.
 move=> x xs IH a_in_xxs X pX a_in_shrink_X_xxs.
 move: a_in_xxs.
 rewrite in_cons.
