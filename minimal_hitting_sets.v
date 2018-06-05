@@ -47,15 +47,14 @@ move /orP.
 case => //.
 move=> Y_proper_X.
 
-have: exists2 x, x \in X & x \notin Y.
+have [x x_in_X x_notin_Y] : exists2 x, x \in X & x \notin Y.
 -move: Y_proper_X.
  move/ properP.
  case.
  move=> _.
  by [].
-case => x x_in_X x_notin_Y.
 
-have: Y \subset X :\ x.
+have Y_sub_Xx : Y \subset X :\ x.
 -apply /subsetP.
  move=> y y_in_Y.
  apply /setD1P.
@@ -72,20 +71,17 @@ have: Y \subset X :\ x.
   move /subsetP.
   apply.
   by apply: y_in_Y.
-move=> Y_sub_Xx.
 
-have: p (X :\ x).
--apply: (p_monotone Y_sub_Xx) pY.
-move=> pXx.
+have pXx : p (X :\ x).
+-by apply: (p_monotone Y_sub_Xx) pY.
 
-have: ~ p (X :\ x).
-apply /negP.
-move: irrX.
-move/ allP.
-apply.
-rewrite mem_enum.
-apply: x_in_X.
-move=> not_pXx.
+have not_pXx : ~ p (X :\ x).
+-apply /negP.
+ move: irrX.
+ move/ allP.
+ apply.
+ rewrite mem_enum.
+ by apply: x_in_X.
 
 by [].
 Qed.
@@ -102,16 +98,14 @@ rewrite mem_enum.
 move=> x_in_X.
 apply /negP => pXx.
 
-have: (X :\ x) \subset X.
+have Xx_sub_X : (X :\ x) \subset X.
 -apply /subsetP.
  move=> x0.
  move /setD1P.
  by case.
-move=> Xx_sub_X.
 
-have: X :\ x = X.
+have Xx_eq_X : X :\ x = X.
 -by apply: (minX (X :\ x) pXx Xx_sub_X).
-move=> Xx_eq_X.
 
 have: X :\ x :!=: X.
 -apply: proper_neq.
@@ -188,9 +182,8 @@ move /orP; case.
   apply /negP => _.
   move: a_in_shrink_X_xxs.
   rewrite a_eq_x.
-  have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
+  have lem : shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
   *by rewrite /shrink_iter (pXx : p (X :\ x) = true).
-  move=> lem.
   rewrite lem.
   move=> H. (* H : x \in shrink_iter (X :\ x) xs *)
   have: x \in (X :\ x).
@@ -206,10 +199,9 @@ move /orP; case.
   move=> not_pXx.
   apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ x) *)
   apply: not_pXx.
-  have: shrink_iter X (x :: xs) :\ x \subset (X :\ x).
+  have lem : shrink_iter X (x :: xs) :\ x \subset (X :\ x).
   *apply: setSD.
    by apply: shrink_iter_subset.
-  move=> lem.
   apply: (p_monotone lem).
   by apply: H.
 -move=> a_in_xs.
@@ -217,12 +209,10 @@ move /orP; case.
  +move=> pXx.
   apply /negP.
   move=> H. (* p (shrink_iter X (x :: xs) :\ a) *)
-  have: shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
+  have lem : shrink_iter X (x :: xs) = shrink_iter (X :\ x) xs.
   *by rewrite /shrink_iter pXx.
-  move=> lem.
-  have: a \in shrink_iter (X :\ x) xs.
+  have a_in_shrink_Xx_xs : a \in shrink_iter (X :\ x) xs.
   *move: a_in_shrink_X_xxs; by rewrite lem.
-  move=> a_in_shrink_Xx_xs.
   move: (IH a_in_xs (X :\ x) pXx a_in_shrink_Xx_xs).
   move /negP.
   apply /negP.
@@ -230,13 +220,11 @@ move /orP; case.
   by apply: H.
  +move /negP /negbTE => not_pXx.
   apply /negP => H. (* H : p (shrink_iter X (x :: xs) :\ a) *)
-  have: shrink_iter X (x :: xs) = shrink_iter X xs.
+  have lem: shrink_iter X (x :: xs) = shrink_iter X xs.
   *by rewrite /shrink_iter not_pXx.
-  move => lem.
-  have: a \in shrink_iter X xs.
+  have a_in_shrink_X_xs : a \in shrink_iter X xs.
   *rewrite -lem.
    by apply: a_in_shrink_X_xxs.
-  move=> a_in_shrink_X_xs.
   move: (IH a_in_xs X pX a_in_shrink_X_xs).
   move /negP.
   apply /negP.
@@ -384,7 +372,7 @@ apply /idP /idP.
  move=> A_sub_B.
  apply: not_B_minhit_FG.
  apply: mhs_pack.
- have: is_minimal_hitting_set F (shrink (is_hitting_set F) A).
+ have s_minhit_F : is_minimal_hitting_set F (shrink (is_hitting_set F) A).
  +apply: shrink_minimal.
   *by apply: is_hitting_set_monotone.
   *move: (proj1 A_minhit_FG) => A_hit_FG.
@@ -393,18 +381,14 @@ apply /idP /idP.
     apply /setUP.
     by apply: or_introl.
    *by apply: A_hit_FG.
- move=> s_minhit_F.
- have: shrink (is_hitting_set F) A \subset A.
+ have s_sub_A : shrink (is_hitting_set F) A \subset A.
  +by apply: shrink_subset.
- move=> s_sub_A.
- have: is_hitting_set F A.
+ have A_hit_F : is_hitting_set F A.
  +apply: (is_hitting_set_monotone s_sub_A).
   move: s_minhit_F.
   by case.
- move=> A_hit_F.
- have: A = B.
+ have A_eq_B : A = B.
  +by apply: proj2 (mhs_unpack B_in_mhsF) A A_hit_F A_sub_B.
- move=> A_eq_B.
  rewrite -A_eq_B.
  by apply: A_minhit_FG.
 Qed.
