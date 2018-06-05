@@ -42,16 +42,11 @@ apply: conj; first by [].
 move=> Y pY Y_sub_X.
 apply /eqtype.eqP.
 
-move: Y_sub_X.
+move: (Y_sub_X).
 rewrite subEproper.
 move /orP.
 elim; first by [].
 move=> Y_proper_X.
-
-(* 上で失われてしまった Y_sub_X  を復活させてるけど、最初から消さない方法がありそう *)
-have: Y \subset X.
--by apply: proper_sub.
-move=> Y_sub_X.
 
 have: exists2 x, x \in X & x \notin Y.
 -move: Y_proper_X.
