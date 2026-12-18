@@ -11,3 +11,5 @@
 Makefile.rocq
 Makefile.rocq.conf
 .Makefile.rocq.d
+
+IPSJ-AL15155015.pdf
