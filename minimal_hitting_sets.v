@@ -7,7 +7,7 @@ Unset Printing Implicit Defensive.
 
 Coq/SSReflect formalization of the proof of 'f# ↘ (f∪g)# = f# ＼ (f∪g)#'.
 
-Checked with Coq 8.8.0 and MathComp 1.7.0.
+Checked with Rocq 9.1.0 and MathComp 2.5.0.
 
 References:
 
@@ -277,8 +277,7 @@ Lemma is_hitting_set_monotone (F : {set {set U}}) (A B : {set U}) (A_sub_B : A \
 Proof.
 move=> H.
 rewrite /is_hitting_set.
-apply: sub_all.
-Existential 1 := (hit A).
+apply: (@sub_all _ (hit A)).
 -rewrite /subpred.
  move=> x.
  rewrite /hit.
