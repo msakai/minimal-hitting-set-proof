@@ -1,0 +1,18 @@
+opam-version: "2.0"
+synopsis: "Formalization of a minimal hitting set identity for ZDD-based algorithms"
+description: """
+Rocq/SSReflect formalization of the proof of
+'f# ↘ (f∪g)# = f# ＼ (f∪g)#' from T. Imai, "One-line hack of Knuth's
+algorithm for minimal hitting set computation with ZDDs".
+"""
+maintainer: "Masahiro Sakai"
+authors: ["Masahiro Sakai"]
+homepage: "https://github.com/msakai/minimal-hitting-set-proof"
+bug-reports: "https://github.com/msakai/minimal-hitting-set-proof/issues"
+dev-repo: "git+https://github.com/msakai/minimal-hitting-set-proof.git"
+build: [make "-j%{jobs}%"]
+install: [make "install"]
+depends: [
+  "rocq-prover" {>= "9.0"}
+  "rocq-mathcomp-ssreflect" {>= "2.5"}
+]
