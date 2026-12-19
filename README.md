@@ -24,7 +24,7 @@ Here, for families of sets `F` and `G`:
 | `rocq/` | Rocq / MathComp formalization |
 | `lean/` | Lean 4 / Mathlib formalization |
 | `agda/` | Agda / agda-stdlib formalization |
-| `rocq-pi8027/` | A variant of the Rocq proof from [a gist by pi8027](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
+| `rocq-pi8027/` | A variant of the Rocq proof from [a gist by Kazuhiko Sakaguchi (pi8027)](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
 
 ## Rocq version
 
