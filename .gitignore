@@ -16,3 +16,7 @@ IPSJ-AL15155015.pdf
 
 # Lean build artifacts
 lean/.lake
+
+# Agda build artifacts and downloaded dependencies
+agda/_build
+agda/_deps

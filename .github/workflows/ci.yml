@@ -28,3 +28,22 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
+
+  agda:
+    runs-on: ubuntu-latest
+    env:
+      AGDA_VERSION: 2.8.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Agda
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL "https://github.com/agda/agda/releases/download/v${AGDA_VERSION}/Agda-v${AGDA_VERSION}-linux.tar.xz" \
+            | tar xJ -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Cache the standard library
+        uses: actions/cache@v4
+        with:
+          path: agda/_deps
+          key: agda-${{ env.AGDA_VERSION }}-${{ hashFiles('agda/Makefile') }}
+      - run: make -C agda
