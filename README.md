@@ -21,15 +21,17 @@ Here, for families of sets `F` and `G`:
 
 | Path | Contents |
 |---|---|
-| `minimal_hitting_sets.v` | Rocq / MathComp formalization |
+| `rocq/` | Rocq / MathComp formalization |
 | `lean/` | Lean 4 / Mathlib formalization |
-| `pi8027/` | A variant of the Rocq proof from [a gist by pi8027](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
+| `rocq-pi8027/` | A variant of the Rocq proof from [a gist by pi8027](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
 
 ## Rocq version
 
-It requires Rocq 9.0 or later and MathComp 2.5 or later. To build it, run:
+The Rocq version is in `rocq/`. It requires Rocq 9.0 or later and MathComp 2.5 or later.
+To build it, run:
 
 ```sh
+cd rocq
 make
 ```
 

@@ -1,6 +1,6 @@
 /-
 Version of `MinimalHittingSets.Basic` over finite sets, corresponding to the
-Rocq formalization `minimal_hitting_sets.v` (which works with `{set U}` for a
+Rocq formalization `rocq/minimal_hitting_sets.v` (which works with `{set U}` for a
 `finType` `U`).
 
 Here every notion is decidable, so `F♯` and `F ↘ G` are computable `Finset`s.
