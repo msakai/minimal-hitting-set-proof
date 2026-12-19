@@ -1,0 +1,5 @@
+module MinimalHittingSets where
+
+import MinimalHittingSets.Basic
+import MinimalHittingSets.Finite
+import MinimalHittingSets.Examples

@@ -1,6 +1,6 @@
 # minimal-hitting-set-proof
 
-This repository contains machine-checked proofs, in Rocq and in Lean 4, of the identity
+This repository contains machine-checked proofs, in Rocq, Lean 4 and Agda, of the identity
 
 ```
 f♯ ↘ (f ∪ g)♯ = f♯ \ (f ∪ g)♯
@@ -23,6 +23,7 @@ Here, for families of sets `F` and `G`:
 |---|---|
 | `rocq/` | Rocq / MathComp formalization |
 | `lean/` | Lean 4 / Mathlib formalization |
+| `agda/` | Agda / agda-stdlib formalization |
 | `rocq-pi8027/` | A variant of the Rocq proof from [a gist by pi8027](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
 
 ## Rocq version
@@ -117,3 +118,54 @@ example : (F ∪ G)♯ = {{0, 1}, {0, 2}} := by decide
 example : F♯ ↘ (F ∪ G)♯ = {{1}} := by decide
 example : F♯ \ (F ∪ G)♯ = {{1}} := by decide
 ```
+
+## Agda version
+
+The Agda version is in `agda/`. It uses Agda 2.8.0 and agda-stdlib 2.4, and is
+checked with `--safe --without-K`.
+
+### Building
+
+With Agda 2.8.0 on `PATH`, run:
+
+```sh
+cd agda
+make
+```
+
+`make` downloads agda-stdlib 2.4 into `agda/_deps/`. It registers the library in a
+project-local libraries file passed with `--library-file`, so no global Agda configuration is needed.
+
+### Files
+
+| File | Contents |
+|---|---|
+| `src/MinimalHittingSets/Basic.agda` | The theorem for arbitrary sets, represented as predicates `Pred A 0ℓ`, and families of them |
+| `src/MinimalHittingSets/Finite.agda` | The theorem for lists of `Subset n` (subsets of `Fin n`); `F ♯`, `F ↘ G` and `F ∖ G` are computable |
+| `src/MinimalHittingSets/Examples.agda` | The same examples as in the Lean version, checked with `refl` |
+
+### Representation of sets
+
+- **General version.** A set over `A` is a predicate `Pred A 0ℓ`, and a family is a predicate on
+  such predicates. The type `Family A` is `Pred (Pred A 0ℓ) 1ℓ`. Without function or propositional
+  extensionality, two predicates with the same elements need not be equal, so the main theorem is
+  stated with mutual inclusion `_≐_`:
+
+  ```agda
+  main-theorem : (F ♯ ↘ (F ∪ G) ♯) ≐ (F ♯ ∩ ∁ ((F ∪ G) ♯))
+  ```
+
+  For the same reason, the proof needs the lemma `♯-resp-≐`: `F ♯` is closed under `_≐_`.
+  The proof is constructive and uses neither excluded middle nor decidability.
+- **Finite version.** A set is a `Subset n` (a bit vector), and a family is a `List (Subset n)`.
+  `F ♯` is computed by filtering the list of all subsets. Minimality is decided through
+  irreducibility (`minimal⇒irreducible` and `irreducible⇒minimal`), as in the Lean `Finset`
+  version. Both sides of the main theorem filter the same list `F ♯`, so the main theorem
+  holds as an equality of lists:
+
+  ```agda
+  main-theorem : ∀ F G → F ♯ ↘ (F ++ G) ♯ ≡ F ♯ ∖ (F ++ G) ♯
+  ```
+
+`Minimal P X` is defined as `X ∈ P × (∀ {Y} → Y ∈ P → Y ⊆ X → X ⊆ Y)`, as in Mathlib.
+The proof follows the same outline as the Lean version (the lemma `mem-of-subset`).
