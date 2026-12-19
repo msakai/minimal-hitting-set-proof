@@ -6,7 +6,7 @@ References:
 
 * T. Imai, "One-line hack of knuth's algorithm for minimal hitting set
   computation with ZDDs," vol. 2015-AL-155, no. 15, Nov. 2015, pp. 1-3.
-  [Online]. Available: <http://id.nii.ac.jp/1001/00145799/>.
+  [Online]. Available: <https://id.nii.ac.jp/1001/00145799/>.
 
 See `MinimalHittingSets/Finset.lean` for the version over finite sets,
 which corresponds to the Rocq formalization `minimal_hitting_sets.v`.

@@ -8,7 +8,7 @@ f♯ ↘ (f ∪ g)♯ = f♯ \ (f ∪ g)♯
 
 from T. Imai, "One-line hack of Knuth's algorithm for minimal hitting set computation
 with ZDDs," IPSJ SIG Technical Report, vol. 2015-AL-155, no. 15, Nov. 2015, pp. 1-3.
-<http://id.nii.ac.jp/1001/00145799/>
+<https://id.nii.ac.jp/1001/00145799/>
 
 Here, for families of sets `F` and `G`:
 
