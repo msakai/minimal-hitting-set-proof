@@ -9,7 +9,7 @@ References:
   [Online]. Available: <https://id.nii.ac.jp/1001/00145799/>.
 
 See `MinimalHittingSets/Finset.lean` for the version over finite sets,
-which corresponds to the Rocq formalization `minimal_hitting_sets.v`.
+which corresponds to the Rocq formalization `rocq/minimal_hitting_sets.v`.
 -/
 module
 

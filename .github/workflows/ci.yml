@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: coq-community/docker-coq-action@v1
         with:
-          opam_file: 'rocq-minimal-hitting-sets.opam'
+          opam_file: 'rocq/rocq-minimal-hitting-sets.opam'
           custom_image: ${{ matrix.image }}
 
   lean:
