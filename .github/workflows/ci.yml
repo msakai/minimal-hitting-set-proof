@@ -20,3 +20,11 @@ jobs:
         with:
           opam_file: 'rocq-minimal-hitting-sets.opam'
           custom_image: ${{ matrix.image }}
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
