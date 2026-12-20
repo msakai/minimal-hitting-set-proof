@@ -1,3 +1,4 @@
--R . MinimalHittingSets
+-R theories MinimalHittingSets
 
-minimal_hitting_sets.v
+theories/Basic.v
+theories/Finite.v

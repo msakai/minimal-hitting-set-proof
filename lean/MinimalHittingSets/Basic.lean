@@ -9,7 +9,7 @@ References:
   [Online]. Available: <https://id.nii.ac.jp/1001/00145799/>.
 
 See `MinimalHittingSets/Finset.lean` for the version over finite sets,
-which corresponds to the Rocq formalization `rocq/minimal_hitting_sets.v`.
+which corresponds to `rocq/theories/Finite.v`.
 -/
 module
 
@@ -53,7 +53,7 @@ theorem mem_minimalHittingSets {F : Set (Set α)} {A : Set α} :
 
 /-- Since being a hitting set is monotone, minimality is equivalent to
 irreducibility: no single element can be removed.
-(This corresponds to `Irreducible` in the Rocq version.) -/
+(This corresponds to `Irreducible` in the original Rocq proof in `rocq-original/`.) -/
 theorem mem_minimalHittingSets_iff_irreducible {F : Set (Set α)} {A : Set α} :
     A ∈ F♯ ↔ IsHittingSet F A ∧ ∀ x ∈ A, ¬ IsHittingSet F (A \ {x}) :=
   Set.minimal_iff_forall_sdiff_singleton fun _ _ ht hts ↦ ht.mono hts

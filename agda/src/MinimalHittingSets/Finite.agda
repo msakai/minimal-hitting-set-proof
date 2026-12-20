@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------
 -- Version of `MinimalHittingSets.Basic` over finite sets, corresponding to
--- `rocq/minimal_hitting_sets.v` and `lean/MinimalHittingSets/Finset.lean`.
+-- `rocq/theories/Finite.v` and `lean/MinimalHittingSets/Finset.lean`.
 --
 -- A set is a `Subset n` (a bit vector over `Fin n`), and a family of sets
 -- is a list of them.  Every notion is decidable, so `F ♯`, `F ↘ G` and
@@ -117,7 +117,8 @@ module _ {n : ℕ} where
   Minimal P X = P X × (∀ {Y} → P Y → Y ⊆ X → X ⊆ Y)
 
   -- No single element of `X` can be removed.
-  -- (This corresponds to `Irreducible` in the Rocq version.)
+  -- (This corresponds to `Irreducible` in the original Rocq proof in
+  -- `rocq-original/`.)
   Irreducible : (Subset n → Set) → Subset n → Set
   Irreducible P X = P X × (∀ x → x ∈ X → ¬ P (X - x))
 

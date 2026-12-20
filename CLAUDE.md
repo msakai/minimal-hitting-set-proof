@@ -7,8 +7,10 @@ Notes for working in this repository. See `README.md` for what is proved and how
 - `rocq/`: the Rocq / MathComp development. This is what CI builds, from `rocq/rocq-minimal-hitting-sets.opam`.
 - `lean/`: the Lean 4 / Mathlib development (a Lake project; run `lake` commands inside `lean/`).
 - `agda/`: the Agda / agda-stdlib development (run `make` inside `agda/`).
-- `rocq-pi8027/`: an old variant kept for reference only. It targets Coq 8.8 / MathComp 1.7,
-  is not built by CI, and should not be modified or expected to compile.
+- `rocq-original/`: the original Rocq proof (with `shrink` and `Irreducible`), kept for reference
+  only. It is not built by CI, and should not be modified.
+- `rocq-pi8027/`: an old variant of the original proof, kept for reference only. It targets
+  Coq 8.8 / MathComp 1.7, is not built by CI, and should not be modified or expected to compile.
 - `IPSJ-AL15155015.pdf` (the paper), if present, is a local copy that is git-ignored on purpose.
   Never commit it.
 
@@ -25,6 +27,28 @@ Notes for working in this repository. See `README.md` for what is proved and how
   be changed together. The CI job pins the same Agda version.
 - CI (`.github/workflows/ci.yml`) builds the Rocq version on two Rocq versions, builds the
   Lean library and type-checks the Agda library. All of them must pass.
+
+## Structure shared by all formalizations
+
+Each of `rocq/`, `lean/` and `agda/` has a general version (`Basic`) and a finite version
+(`Finite` / `Finset`). Keep them parallel: same definitions (`is_hitting_set`, `minimal`,
+`F♯`, `F ↘ G`), the same key lemma (`mem_of_subset` / `exists_subset_iff_mem`), and the same
+proof outline as described in `README.md`. When changing one formalization, check whether the
+others should change too.
+
+## Rocq conventions
+
+- Files are in `rocq/theories/` with the logical prefix `MinimalHittingSets`; list every new file in
+  `rocq/_RocqProject`.
+- `Basic.v` must stay axiom-free: sets are `T -> Prop` and equality is `≐`. Check with
+  `Print Assumptions` that the main theorems are "Closed under the global context".
+- `Finite.v` uses MathComp's `minset`; do not reintroduce a separate `Irreducible` definition
+  or `shrink`.
+- Write idiomatic SSReflect, but keep each step readable. Do not go back to one tactic per line
+  as in `rocq-original/`.
+- Do not try to check examples with `vm_compute`/`compute` on MathComp `finset` values: they are
+  locked (`HB.lock`), and the enumeration of `'I_n` depends on the opaque `idP`, so evaluation gets
+  stuck.
 
 ## Lean conventions
 
