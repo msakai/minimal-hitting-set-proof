@@ -24,7 +24,50 @@ Here, for families of sets `F` and `G`:
 | `rocq/` | Rocq / MathComp formalization |
 | `lean/` | Lean 4 / Mathlib formalization |
 | `agda/` | Agda / agda-stdlib formalization |
-| `rocq-pi8027/` | A variant of the Rocq proof from [a gist by Kazuhiko Sakaguchi (pi8027)](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
+| `rocq-original/` | The original Rocq proof, kept for reference (not built by CI; see [below](#the-original-rocq-proof)) |
+| `rocq-pi8027/` | A variant of the original Rocq proof from [a gist by Kazuhiko Sakaguchi (pi8027)](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
+
+## Structure common to all three formalizations
+
+Each formalization has two versions of the theorem:
+
+- a **general version**, for families of arbitrary (possibly infinite) sets, and
+- a **finite version**, for finite sets, where `F♯` and `F ↘ G` are computable.
+
+| | General version | Finite version |
+|---|---|---|
+| Rocq | `rocq/theories/Basic.v`: sets are predicates `T -> Prop`, equality is `≐` | `rocq/theories/Finite.v`: `{set {set U}}` for a `finType` `U`, equality is `=` |
+| Lean | `lean/MinimalHittingSets/Basic.lean`: `Set (Set α)`, equality is `=` | `lean/MinimalHittingSets/Finset.lean`: `Finset (Finset α)`, equality is `=` |
+| Agda | `agda/src/MinimalHittingSets/Basic.agda`: sets are predicates `Pred A 0ℓ`, equality is `≐` | `agda/src/MinimalHittingSets/Finite.agda`: lists of `Subset n`, equality is `≡` |
+
+Here `≐` is mutual inclusion. Rocq without axioms and Agda have no function or propositional
+extensionality, so their general versions state the theorem with `≐`, and need one extra lemma:
+`F♯` is closed under `≐`.
+
+Minimality is defined once, as in Mathlib's `Minimal`:
+`X` is minimal for `P` if `P X` holds and every `Y` with `P Y` and `Y ⊆ X` satisfies `X ⊆ Y`.
+The finite Rocq version uses MathComp's `minset`, which is the boolean counterpart.
+*Irreducibility* (no single element can be removed) is not a separate definition. It appears
+only as a characterization lemma, which also makes minimality decidable in the Lean and Agda
+finite versions.
+
+### Proof outline
+
+It is enough to show that, for every `X ∈ F♯`,
+
+```
+(∃ Y ∈ (F ∪ G)♯, Y ⊆ X)  ↔  X ∈ (F ∪ G)♯
+```
+
+(`exists_subset_iff_mem` in Lean, `mem_of_subset` in Rocq and `mem-of-subset` in Agda for
+the non-trivial direction).
+
+- `←`: take `Y = X`.
+- `→`: suppose `Y ∈ (F ∪ G)♯` and `Y ⊆ X`. Since `Y` hits `F ∪ G`, it also hits `F`.
+  `X` is a minimal hitting set of `F` and `Y ⊆ X`, so `X = Y`. Hence `X ∈ (F ∪ G)♯`.
+
+The proof uses neither excluded middle nor finiteness. The Agda and Rocq general versions
+are checked without any axioms.
 
 ## Rocq version
 
@@ -35,6 +78,15 @@ To build it, run:
 cd rocq
 make
 ```
+
+| File | Contents |
+|---|---|
+| `theories/Basic.v` | The general version. Sets are `T -> Prop`, and the theorem is `F♯ ↘ (F ∪ G)♯ ≐ F♯ ∖ (F ∪ G)♯`. |
+| `theories/Finite.v` | The finite version, with MathComp's `finset`. The theorem is `F♯ ↘ (F :\|: G)♯ = F♯ :\: (F :\|: G)♯`. |
+
+There are no computational examples for Rocq. MathComp locks `{set _}`, `#|_|` and `\subset`
+with `HB.lock`, and the enumeration of `'I_n` goes through the opaque lemma `idP`. As a result,
+`vm_compute` cannot evaluate expressions such as `F♯`.
 
 ## Lean version
 
@@ -56,7 +108,7 @@ lake build
 | File | Contents |
 |---|---|
 | `MinimalHittingSets/Basic.lean` | The theorem for `Set (Set α)`, where `α` is an arbitrary type |
-| `MinimalHittingSets/Finset.lean` | The theorem for `Finset (Finset α)`, corresponding to the Rocq version; `F♯` and `F ↘ G` are computable |
+| `MinimalHittingSets/Finset.lean` | The theorem for `Finset (Finset α)`; `F♯` and `F ↘ G` are computable |
 | `MinimalHittingSets/Examples.lean` | Small examples checked with `decide` at build time |
 
 ### Main definitions and theorem
@@ -80,32 +132,6 @@ theorem main_theorem (F G : Set (Set α)) :
 
 The notations `F♯` and `F ↘ G` are scoped. Use `open MinimalHittingSets` for the `Set` version, or
 `open MinimalHittingSets.Finset` for the `Finset` version.
-
-### Proof outline
-
-It is enough to show that, for every `B ∈ F♯`,
-
-```
-(∃ A ∈ (F ∪ G)♯, A ⊆ B)  ↔  B ∈ (F ∪ G)♯
-```
-
-(the lemma `exists_subset_iff_mem`).
-
-- `←`: take `A = B`.
-- `→`: suppose `A ∈ (F ∪ G)♯` and `A ⊆ B`. Since `A` hits `F ∪ G`, it also hits `F`.
-  `B` is a minimal hitting set of `F` and `A ⊆ B`, so `A = B`. Hence `B ∈ (F ∪ G)♯`.
-
-### Differences from the Rocq version
-
-- **Single notion of minimality.** `F♯` is defined with Mathlib's `Minimal`. The Rocq
-  version defines both `Minimal` and `Irreducible` and converts between them. In Lean,
-  irreducibility (no single element can be removed) is a lemma instead:
-  `mem_minimalHittingSets_iff_irreducible` and `minimal_isHittingSet_iff_irreducible`.
-  In the `Finset` version, this lemma is also what makes `Minimal` decidable.
-- **No `shrink`.** The Rocq proof constructs a minimal hitting set of `F` below `A`
-  with `shrink`. This step is unnecessary, because `A` already hits `F`. As a consequence,
-  the theorem no longer needs finiteness, and the `Set` version holds for an arbitrary
-  type `α`.
 
 ### Example
 
@@ -147,25 +173,32 @@ project-local libraries file passed with `--library-file`, so no global Agda con
 ### Representation of sets
 
 - **General version.** A set over `A` is a predicate `Pred A 0ℓ`, and a family is a predicate on
-  such predicates. The type `Family A` is `Pred (Pred A 0ℓ) 1ℓ`. Without function or propositional
-  extensionality, two predicates with the same elements need not be equal, so the main theorem is
-  stated with mutual inclusion `_≐_`:
+  such predicates. The type `Family A` is `Pred (Pred A 0ℓ) 1ℓ`. The main theorem is stated with
+  mutual inclusion `_≐_`:
 
   ```agda
   main-theorem : (F ♯ ↘ (F ∪ G) ♯) ≐ (F ♯ ∩ ∁ ((F ∪ G) ♯))
   ```
 
-  For the same reason, the proof needs the lemma `♯-resp-≐`: `F ♯` is closed under `_≐_`.
-  The proof is constructive and uses neither excluded middle nor decidability.
+  The proof uses the lemma `♯-resp-≐`: `F ♯` is closed under `_≐_`.
 - **Finite version.** A set is a `Subset n` (a bit vector), and a family is a `List (Subset n)`.
   `F ♯` is computed by filtering the list of all subsets. Minimality is decided through
-  irreducibility (`minimal⇒irreducible` and `irreducible⇒minimal`), as in the Lean `Finset`
-  version. Both sides of the main theorem filter the same list `F ♯`, so the main theorem
-  holds as an equality of lists:
+  irreducibility (`minimal⇒irreducible` and `irreducible⇒minimal`). Both sides of the main
+  theorem filter the same list `F ♯`, so the main theorem holds as an equality of lists:
 
   ```agda
   main-theorem : ∀ F G → F ♯ ↘ (F ++ G) ♯ ≡ F ♯ ∖ (F ++ G) ♯
   ```
 
-`Minimal P X` is defined as `X ∈ P × (∀ {Y} → Y ∈ P → Y ⊆ X → X ⊆ Y)`, as in Mathlib.
-The proof follows the same outline as the Lean version (the lemma `mem-of-subset`).
+## The original Rocq proof
+
+`rocq-original/minimal_hitting_sets.v` is the first formalization, for Rocq 9.1 and MathComp 2.5.
+It follows a hand-written proof sketch and differs from the formalizations above:
+
+- It defines minimality twice, as `Minimal` (a `Prop`) and as `Irreducible` (a `bool`), and
+  converts between them.
+- It uses a function `shrink` to construct a minimal hitting set of `F` below `Y`. This step is
+  unnecessary, because `Y ∈ (F ∪ G)♯` already hits `F`. Without `shrink`, the proof needs no
+  finiteness, which is what makes the general versions possible.
+
+It is kept for reference and is not built by CI.

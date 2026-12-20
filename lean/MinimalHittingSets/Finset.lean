@@ -1,6 +1,6 @@
 /-
 Version of `MinimalHittingSets.Basic` over finite sets, corresponding to the
-Rocq formalization `rocq/minimal_hitting_sets.v` (which works with `{set U}` for a
+Rocq formalization `rocq/theories/Finite.v` (which works with `{set U}` for a
 `finType` `U`).
 
 Here every notion is decidable, so `F♯` and `F ↘ G` are computable `Finset`s.
@@ -40,7 +40,7 @@ theorem IsHittingSet.anti {F G : Finset (Finset α)} {A : Finset α}
 
 /-- Since being a hitting set is monotone, minimality is equivalent to
 irreducibility: no single element can be removed.
-(This corresponds to `Irreducible` in the Rocq version.) -/
+(This corresponds to `Irreducible` in the original Rocq proof in `rocq-original/`.) -/
 theorem minimal_isHittingSet_iff_irreducible {F : Finset (Finset α)} {A : Finset α} :
     Minimal (IsHittingSet F) A ↔ IsHittingSet F A ∧ ∀ x ∈ A, ¬ IsHittingSet F (A.erase x) :=
   minimal_iff_forall_erase fun _ _ ht hts ↦ ht.mono hts

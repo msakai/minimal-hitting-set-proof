@@ -15,7 +15,7 @@
 -- excluded middle nor decidability.
 --
 -- See `MinimalHittingSets.Finite` for a computable version over finite
--- sets, corresponding to `rocq/minimal_hitting_sets.v` and to
+-- sets, corresponding to `rocq/theories/Finite.v` and to
 -- `lean/MinimalHittingSets/Finset.lean`.
 ------------------------------------------------------------------------
 
