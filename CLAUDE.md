@@ -34,6 +34,20 @@ Notes for working in this repository. See `README.md` for what is proved and how
 - CI (`.github/workflows/ci.yml`) builds the Rocq version on two Rocq versions, builds the
   Lean library, type-checks the Agda library and builds the Isabelle session. All of them must pass.
 
+## Recording insights
+
+`INSIGHTS.md` collects what was learned by comparing the formalizations, in English.
+`README.md` describes what is proved and how to build it. Keep the two separate.
+
+- When work shows something worth knowing, add it to `INSIGHTS.md` in the same change.
+  Examples: a difference between the tools, a library gap or workaround, a failed approach and
+  why it failed, or how far automation went.
+- Put each insight under the existing theme it belongs to. Add a new section only if no theme fits.
+  Update or remove entries that are no longer true, rather than adding a contradicting one.
+- Record only what was actually observed: name the tool versions, commands and results.
+  Do not add speculation about systems that were not tried.
+- Keep numbers that refer to files (line counts, timings) up to date when those files change.
+
 ## Structure shared by all formalizations
 
 Each of `rocq/`, `lean/`, `agda/` and `isabelle/` has a general version (`Basic`) and a finite version

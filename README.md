@@ -17,6 +17,8 @@ Here, for families of sets `F` and `G`:
 - `F ↘ G` ("nonsupersets") is the family of members of `F` that contain no member of `G`.
 - `F \ G` is the ordinary set difference.
 
+For what we learned by comparing the formalizations, see [INSIGHTS.md](INSIGHTS.md).
+
 ## Repository layout
 
 | Path | Contents |
@@ -25,6 +27,7 @@ Here, for families of sets `F` and `G`:
 | `lean/` | Lean 4 / Mathlib formalization |
 | `agda/` | Agda / agda-stdlib formalization |
 | `isabelle/` | Isabelle/HOL formalization |
+| `INSIGHTS.md` | Insights from comparing the formalizations |
 | `rocq-original/` | The original Rocq proof, kept for reference (not built by CI; see [below](#the-original-rocq-proof)) |
 | `rocq-pi8027/` | A variant of the original Rocq proof from [a gist by Kazuhiko Sakaguchi (pi8027)](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
 
