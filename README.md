@@ -1,6 +1,6 @@
 # minimal-hitting-set-proof
 
-This repository contains machine-checked proofs, in Rocq, Lean 4 and Agda, of the identity
+This repository contains machine-checked proofs, in Rocq, Lean 4, Agda and Isabelle/HOL, of the identity
 
 ```
 f♯ ↘ (f ∪ g)♯ = f♯ \ (f ∪ g)♯
@@ -24,10 +24,11 @@ Here, for families of sets `F` and `G`:
 | `rocq/` | Rocq / MathComp formalization |
 | `lean/` | Lean 4 / Mathlib formalization |
 | `agda/` | Agda / agda-stdlib formalization |
+| `isabelle/` | Isabelle/HOL formalization |
 | `rocq-original/` | The original Rocq proof, kept for reference (not built by CI; see [below](#the-original-rocq-proof)) |
 | `rocq-pi8027/` | A variant of the original Rocq proof from [a gist by Kazuhiko Sakaguchi (pi8027)](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12) (Coq 8.8 / MathComp 1.7) |
 
-## Structure common to all three formalizations
+## Structure common to all formalizations
 
 Each formalization has two versions of the theorem:
 
@@ -39,6 +40,7 @@ Each formalization has two versions of the theorem:
 | Rocq | `rocq/theories/Basic.v`: sets are predicates `T -> Prop`, equality is `≐` | `rocq/theories/Finite.v`: `{set {set U}}` for a `finType` `U`, equality is `=` |
 | Lean | `lean/MinimalHittingSets/Basic.lean`: `Set (Set α)`, equality is `=` | `lean/MinimalHittingSets/Finset.lean`: `Finset (Finset α)`, equality is `=` |
 | Agda | `agda/src/MinimalHittingSets/Basic.agda`: sets are predicates `Pred A 0ℓ`, equality is `≐` | `agda/src/MinimalHittingSets/Finite.agda`: lists of `Subset n`, equality is `≡` |
+| Isabelle/HOL | `isabelle/Basic.thy`: `'a set set`, equality is `=` | `isabelle/Finite.thy`: the same `'a set set` for a type `'a :: enum`, made executable by code equations |
 
 Here `≐` is mutual inclusion. Rocq without axioms and Agda have no function or propositional
 extensionality, so their general versions state the theorem with `≐`, and need one extra lemma:
@@ -48,8 +50,8 @@ Minimality is defined once, as in Mathlib's `Minimal`:
 `X` is minimal for `P` if `P X` holds and every `Y` with `P Y` and `Y ⊆ X` satisfies `X ⊆ Y`.
 The finite Rocq version uses MathComp's `minset`, which is the boolean counterpart.
 *Irreducibility* (no single element can be removed) is not a separate definition. It appears
-only as a characterization lemma, which also makes minimality decidable in the Lean and Agda
-finite versions.
+only as a characterization lemma, which also makes minimality decidable in the Lean, Agda and
+Isabelle finite versions.
 
 ### Proof outline
 
@@ -59,8 +61,8 @@ It is enough to show that, for every `X ∈ F♯`,
 (∃ Y ∈ (F ∪ G)♯, Y ⊆ X)  ↔  X ∈ (F ∪ G)♯
 ```
 
-(`exists_subset_iff_mem` in Lean, `mem_of_subset` in Rocq and `mem-of-subset` in Agda for
-the non-trivial direction).
+(`exists_subset_iff_mem` in Lean and Isabelle, `mem_of_subset` in Rocq and `mem-of-subset` in
+Agda for the non-trivial direction).
 
 - `←`: take `Y = X`.
 - `→`: suppose `Y ∈ (F ∪ G)♯` and `Y ⊆ X`. Since `Y` hits `F ∪ G`, it also hits `F`.
@@ -189,6 +191,74 @@ project-local libraries file passed with `--library-file`, so no global Agda con
   ```agda
   main-theorem : ∀ F G → F ♯ ↘ (F ++ G) ♯ ≡ F ♯ ∖ (F ++ G) ♯
   ```
+
+## Isabelle/HOL version
+
+The Isabelle/HOL version is in `isabelle/`. It uses Isabelle2026 and only the `HOL` session.
+
+### Building
+
+With the `isabelle` command on `PATH`, run:
+
+```sh
+isabelle build -D isabelle
+```
+
+On macOS, the command is in the application bundle, for example
+`/Applications/Isabelle2026.app/bin/isabelle`.
+
+### Files
+
+| File | Contents |
+|---|---|
+| `Basic.thy` | The theorem for `'a set set`, where `'a` is an arbitrary type |
+| `Finite.thy` | Code equations that make `F♯` and `F ↘ G` executable when `'a` is a finite type of class `enum` |
+| `Examples.thy` | The same examples as in the Lean version, checked with `code_simp` |
+
+### Main definitions and theorem
+
+```isabelle
+definition is_hitting_set :: "'a set set ⇒ 'a set ⇒ bool" where
+  "is_hitting_set F A ⟷ (∀B ∈ F. A ∩ B ≠ {})"
+
+definition minimal :: "('a set ⇒ bool) ⇒ 'a set ⇒ bool" where
+  "minimal P A ⟷ P A ∧ (∀B. P B ⟶ B ⊆ A ⟶ A ⊆ B)"
+
+definition minimal_hitting_sets :: "'a set set ⇒ 'a set set" (‹_♯›) where
+  "F♯ = {A. minimal (is_hitting_set F) A}"
+
+definition nosupset :: "'a set set ⇒ 'a set set ⇒ 'a set set" (infixl ‹↘› 70) where
+  "F ↘ G = {A ∈ F. ∀B ∈ G. ¬ B ⊆ A}"
+
+theorem main_theorem: "F♯ ↘ (F ∪ G)♯ = F♯ - (F ∪ G)♯"
+```
+
+HOL has no counterpart of Mathlib's `Minimal`, so `minimal` is defined here. The proofs are
+written as structured Isar proofs that follow the proof outline above.
+
+### The finite version
+
+HOL sets are extensional and HOL is classical, so the general definitions and the main theorem
+already cover finite types. `main_theorem_finite` is just an instance of `main_theorem`.
+What `Finite.thy` adds is executability: for `'a :: enum`, `F♯` is computed by filtering
+`Pow (set enum)` with the irreducibility test.
+
+### Example
+
+`Examples.thy` uses the three-element type `finite_3` from HOL's `Enum` theory. Its elements
+`a₁`, `a₂` and `a₃` stand for 0, 1 and 2, so `F = {{a₁, a₂}, {a₂, a₃}}` and `G = {{a₁}}`:
+
+```isabelle
+lemma "F♯ = {{a₂}, {a₁, a₃}}" by code_simp
+lemma "(F ∪ G)♯ = {{a₁, a₂}, {a₁, a₃}}" by code_simp
+lemma "F♯ ↘ (F ∪ G)♯ = {{a₂}}" by code_simp
+lemma "F♯ - (F ∪ G)♯ = {{a₂}}" by code_simp
+```
+
+`code_simp` evaluates with the simplifier, using the code equations, so the results are checked by
+the kernel. `eval` would instead trust the code generator. The numeral type `3` from
+`HOL-Library` would be closer to `Fin 3`, but its `enum` instance goes through `card UNIV`,
+which neither `code_simp` nor `eval` could evaluate here.
 
 ## The original Rocq proof
 

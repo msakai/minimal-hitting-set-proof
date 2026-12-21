@@ -7,6 +7,7 @@ Notes for working in this repository. See `README.md` for what is proved and how
 - `rocq/`: the Rocq / MathComp development. This is what CI builds, from `rocq/rocq-minimal-hitting-sets.opam`.
 - `lean/`: the Lean 4 / Mathlib development (a Lake project; run `lake` commands inside `lean/`).
 - `agda/`: the Agda / agda-stdlib development (run `make` inside `agda/`).
+- `isabelle/`: the Isabelle/HOL development (session `Minimal_Hitting_Sets`, defined in `isabelle/ROOT`).
 - `rocq-original/`: the original Rocq proof (with `shrink` and `Irreducible`), kept for reference
   only. It is not built by CI, and should not be modified.
 - `rocq-pi8027/`: an old variant of the original proof, kept for reference only. It targets
@@ -25,12 +26,17 @@ Notes for working in this repository. See `README.md` for what is proved and how
   a project-local `--library-file`. Do not rely on `~/.agda/libraries`. The Agda version (2.8.0)
   and the stdlib version (2.4, in `agda/Makefile` and `minimal-hitting-sets.agda-lib`) must
   be changed together. The CI job pins the same Agda version.
+- Isabelle: run `isabelle build -D isabelle` from the repository root. If `isabelle` is not on
+  `PATH` on macOS, use `/Applications/Isabelle*.app/bin/isabelle`. Errors are printed, but other
+  messages (such as `value` output) are not: read them with `isabelle build_log Minimal_Hitting_Sets`.
+  The CI job downloads the Linux distribution named by `ISABELLE_VERSION`; update it together with
+  the version mentioned in `README.md`.
 - CI (`.github/workflows/ci.yml`) builds the Rocq version on two Rocq versions, builds the
-  Lean library and type-checks the Agda library. All of them must pass.
+  Lean library, type-checks the Agda library and builds the Isabelle session. All of them must pass.
 
 ## Structure shared by all formalizations
 
-Each of `rocq/`, `lean/` and `agda/` has a general version (`Basic`) and a finite version
+Each of `rocq/`, `lean/`, `agda/` and `isabelle/` has a general version (`Basic`) and a finite version
 (`Finite` / `Finset`). Keep them parallel: same definitions (`is_hitting_set`, `minimal`,
 `F♯`, `F ↘ G`), the same key lemma (`mem_of_subset` / `exists_subset_iff_mem`), and the same
 proof outline as described in `README.md`. When changing one formalization, check whether the
@@ -79,3 +85,18 @@ others should change too.
 - `Basic.agda` must stay constructive: equality of sets and families is `_≐_`, not `_≡_`.
 - Prefer explicit pattern matching, `let` and `where` over clever combinators, so that the
   reasoning stays easy to follow.
+
+## Isabelle conventions
+
+- Every theory must be listed in `isabelle/ROOT`; `isabelle build` only checks the theories listed there.
+- The session builds on `HOL` only. Adding `sessions "HOL-Library"` makes the build load those
+  theories from source, so avoid it unless it is really needed.
+- `Basic.thy` states everything for `'a set set` with `=`. `Finite.thy` does not repeat the
+  proofs: it only adds `[code]` equations for `'a :: enum`, plus `main_theorem_finite` as an
+  instance of `main_theorem`.
+- Write structured Isar proofs (`proof`, `assume`, `have`, `show`, `obtain`) that follow the
+  proof outline in `README.md`. Use automation (`simp`, `blast`, `auto`) for single small
+  steps, not for the whole argument. Do not leave `sledgehammer`, `sorry` or `oops` in the theories.
+- Check examples with `code_simp`, which is checked by the kernel, rather than `eval`, which trusts
+  the code generator. In `Examples.thy`, use `Enum.finite_3`; the numeral types of `HOL-Library`
+  (such as `3`) did not evaluate.

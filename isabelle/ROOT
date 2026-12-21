@@ -1,0 +1,6 @@
+session Minimal_Hitting_Sets = HOL +
+  options [document = false]
+  theories
+    Basic
+    Finite
+    Examples
