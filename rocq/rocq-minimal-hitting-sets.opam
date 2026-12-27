@@ -10,6 +10,7 @@ authors: ["Masahiro Sakai"]
 homepage: "https://github.com/msakai/minimal-hitting-set-proof"
 bug-reports: "https://github.com/msakai/minimal-hitting-set-proof/issues"
 dev-repo: "git+https://github.com/msakai/minimal-hitting-set-proof.git"
+license: "BSD-3-Clause"
 build: [make "-j%{jobs}%"]
 install: [make "install"]
 depends: [

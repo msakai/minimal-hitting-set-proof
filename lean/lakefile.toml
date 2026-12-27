@@ -1,5 +1,7 @@
 name = "MinimalHittingSets"
 defaultTargets = ["MinimalHittingSets"]
+license = "BSD-3-Clause"
+licenseFiles = ["../LICENSE"]
 
 [leanOptions]
 pp.unicode.fun = true

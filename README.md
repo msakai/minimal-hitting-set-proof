@@ -275,3 +275,10 @@ It follows a hand-written proof sketch and differs from the formalizations above
   finiteness, which is what makes the general versions possible.
 
 It is kept for reference and is not built by CI.
+
+## License
+
+This repository is licensed under the BSD 3-Clause License (see [LICENSE](LICENSE)),
+except for `rocq-pi8027/`. That directory contains code from
+[a gist by Kazuhiko Sakaguchi (pi8027)](https://gist.github.com/pi8027/bfbeeff4d1e9e1b0e3ec6ff20680cc12),
+kept for reference only. It is not covered by this license; its copyright remains with its author.
