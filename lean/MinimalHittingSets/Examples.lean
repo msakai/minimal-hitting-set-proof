@@ -1,10 +1,12 @@
-/-
-Small computational examples for the `Finset` version.
-They are checked when the library is built.
--/
 module
 
 public import MinimalHittingSets.Finset
+
+/-!
+# Examples for the `Finset` version
+
+Small concrete cases, checked with `decide` when the library is built.
+-/
 
 namespace MinimalHittingSets.Finset.Examples
 

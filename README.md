@@ -108,6 +108,10 @@ lake exe cache get   # download prebuilt Mathlib
 lake build
 ```
 
+CI runs `lake build --wfail`, which also fails on warnings, and checks with
+[axiom-audit](https://github.com/leanprover-community/axiom-audit) that every declaration
+depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
 ### Files
 
 | File | Contents |

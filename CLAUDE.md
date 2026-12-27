@@ -72,8 +72,11 @@ others should change too.
 
 ## Lean conventions
 
-- Files use the Lean module system: `module`, then `public import ...`, then
-  `@[expose] public section`. New files must follow the same pattern.
+- Files use the Lean module system: `module`, then `public import ...`, then a module
+  docstring `/-! # Title … -/`, then `@[expose] public section`. New files must follow the
+  same pattern. A comment placed before `module` is not a docstring.
+- CI builds with `lake build --wfail` and runs axiom-audit (allowlist: `propext`,
+  `Classical.choice`, `Quot.sound`), so warnings, `sorry` and `native_decide` all fail CI.
 - Every file must be imported from `lean/MinimalHittingSets.lean`; `lake build` (and therefore
   CI) only checks what that root module imports.
 - `Basic.lean` (`Set`) and `Finset.lean` (`Finset`) are kept parallel: same definition and lemma
