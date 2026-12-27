@@ -34,6 +34,11 @@ and `Quot.sound`). The proof itself is constructive, but classical logic comes i
 Mathlib lemmas and `Decidable` instances. What the logic needs and what a library uses are not
 the same thing.
 
+CI checks this for every declaration, not only the main theorems. It runs `axiom-audit: true`
+of `leanprover/lean-action@v1` (v1.8.0, which pins axiom-audit v0.1.2) with the default allowlist
+`propext`, `Classical.choice` and `Quot.sound`. Run locally with Lean 4.37.1, it reported:
+"audited 41 declaration(s) under 'MinimalHittingSets'; all within the allowlist".
+
 ## Equality and extensionality
 
 | | General version | Finite version |
@@ -90,8 +95,15 @@ Deciding minimality is handled in a different style in each system:
   `Finset.minimal_iff_forall_erase`, `minsetP`).
 - agda-stdlib lacks even "if `x ∈ q` then `x ∉ p ─ q`" for `Subset n`, so it had to be proved
   by hand. This shows in the lengths of the finite versions: Rocq `Finite.v` has 109 lines,
-  Lean `Finset.lean` 104 lines and Agda `Finite.agda` 201 lines.
+  Lean `Finset.lean` 107 lines and Agda `Finite.agda` 201 lines.
 - Isabelle/HOL has no counterpart of `Minimal`, so `Basic.thy` defines `minimal` itself.
+
+## Documentation comments
+
+- Lean: with the module system, `module` must be the first command, so a `/- … -/` comment
+  placed before it is only a comment. Placed after the imports as `/-! # … -/`, it becomes a
+  module docstring: with Lean 4.37.1, `Lean.getModuleDoc?` returned it as the first module doc
+  of each file, while before the change it returned only the `/-! ### … -/` section headings.
 
 ## Universe levels
 

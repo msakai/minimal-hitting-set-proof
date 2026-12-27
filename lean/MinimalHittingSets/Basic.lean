@@ -1,4 +1,10 @@
-/-
+module
+
+public import Mathlib.Order.Minimal
+
+/-!
+# Minimal hitting sets of families of arbitrary sets
+
 Lean 4 / Mathlib formalization of the proof of `f♯ ↘ (f ∪ g)♯ = f♯ \ (f ∪ g)♯`,
 stated for families of arbitrary (possibly infinite) sets.
 
@@ -11,9 +17,6 @@ References:
 See `MinimalHittingSets/Finset.lean` for the version over finite sets,
 which corresponds to `rocq/theories/Finite.v`.
 -/
-module
-
-public import Mathlib.Order.Minimal
 
 @[expose] public section
 

@@ -1,15 +1,18 @@
-/-
+module
+
+public import Mathlib.Order.CompleteLattice.Finset
+public import Mathlib.Order.Minimal
+public import Mathlib.Data.Fintype.Powerset
+
+/-!
+# Minimal hitting sets of families of finite sets
+
 Version of `MinimalHittingSets.Basic` over finite sets, corresponding to the
 Rocq formalization `rocq/theories/Finite.v` (which works with `{set U}` for a
 `finType` `U`).
 
 Here every notion is decidable, so `F♯` and `F ↘ G` are computable `Finset`s.
 -/
-module
-
-public import Mathlib.Order.CompleteLattice.Finset
-public import Mathlib.Order.Minimal
-public import Mathlib.Data.Fintype.Powerset
 
 @[expose] public section
 
